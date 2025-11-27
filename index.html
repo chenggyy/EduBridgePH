@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduBridge</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: #f4f7fb;
+            color: #333;
+        }
+
+        /* SCROLL ANIMATION BASE */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(to bottom right, #4b6cb7, #182848);
+            padding: 120px 20px;
+            text-align: center;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 650px;
+            margin: auto;
+            opacity: 0.9;
+        }
+        .cta-buttons {
+            margin-top: 28px;
+        }
+        .cta-buttons a {
+            text-decoration: none;
+            padding: 12px 30px;
+            background: #ffb703;
+            color: #222;
+            font-weight: bold;
+            margin: 0 10px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+        .cta-buttons a:hover {
+            background: #f4a300;
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .features h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+        .feature-box {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .feature {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: 0.2s ease;
+        }
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+        }
+        .feature h3 {
+            margin-bottom: 10px;
+            color: #182848;
+        }
+
+        /* VIDEO SECTION */
+        .video-section {
+            padding: 60px 20px;
+            background: #ffffff;
+            text-align: center;
+        }
+        .video-section h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+        .video-wrapper {
+            max-width: 900px;
+            margin: auto;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        /* CONTACT */
+        .contact {
+            padding: 60px 20px;
+            background: #e7ecf5;
+            text-align: center;
+        }
+        .contact h2 {
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 20px;
+            background: #1b1b1b;
+            text-align: center;
+            color: white;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero reveal">
+    <h1>EduBridge</h1>
+    <p>We develop an AI-powered platform that provides personalized learning resources to close the gaps.</p>
+
+    <div class="cta-buttons">
+        <a href="#contact">Contact Us</a>
+        <a href="#">Try a Demo</a>
+        <a href="#">Get Started</a>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features reveal">
+    <h2>Platform Features</h2>
+
+    <div class="feature-box">
+        <div class="feature reveal"><h3>📚 Personalized Learning Paths</h3><p>AI analyzes strengths and weaknesses to create a tailored learning journey.</p></div>
+        <div class="feature reveal"><h3>🧩 Interactive Modules</h3><p>Engaging multimedia lessons for deeper understanding.</p></div>
+        <div class="feature reveal"><h3>📝 Adaptive Quizzes</h3><p>Questions adjust to your level for accurate results.</p></div>
+        <div class="feature reveal"><h3>🤖 AI Tutoring Chatbot</h3><p>Instant academic support with real-time assistance.</p></div>
+        <div class="feature reveal"><h3>📊 Progress Tracking</h3><p>Visual dashboards to monitor improvement.</p></div>
+        <div class="feature reveal"><h3>🎮 Gamification Elements</h3><p>Earn badges, unlock levels, and stay motivated.</p></div>
+    </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section class="video-section reveal">
+    <h2>Watch How EduBridge Works</h2>
+    <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/i5Kvg-klFYA" 
+                title="EduBridge Video"
+                allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: edubridge@gmail.com</p>
+    <p>Phone: +63 900 000 0000</p>
+    <p>Facebook Page: @EduBridgePH</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 EduBridge — Empowering learning through AI
+</footer>
+
+<!-- SCROLL ANIMATION SCRIPT -->
+<script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    function revealOnScroll() {
+        const windowHeight = window.innerHeight;
+
+        reveals.forEach(el => {
+            const elementTop = el.getBoundingClientRect().top;
+
+            if (elementTop < windowHeight - 100) {
+                el.classList.add('active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+</script>
+
+</body>
+</html>
